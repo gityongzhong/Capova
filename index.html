@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Capova</title>
+    <link rel="icon" href="/logo.png" />
+    <script>
+      // 首帧之前先把主题和字体铺上，否则浅色主题的用户每次启动都会看到一次黑屏跳白。
+      // 这里不能用 import —— 模块脚本执行得比首帧晚。键名与 store.ts 的 PREFS_KEY 一致。
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem("tabdesk.prefs.v1") || "{}");
+          // 一次性迁移：苹果风上线时把已有用户的主题切过去，只切这一次，
+          // 之后用户自己选的主题（包括切回深色）完全尊重。
+          var MIG = "tabdesk.theme.apple.v1";
+          if (!localStorage.getItem(MIG)) {
+            localStorage.setItem(MIG, "1");
+            p.theme = "apple";
+            try { localStorage.setItem("tabdesk.prefs.v1", JSON.stringify(p)); } catch (e) {}
+          }
+          if (p.theme) document.documentElement.dataset.theme = p.theme;
+          if (p.uiStack) document.documentElement.style.setProperty("--sans", p.uiStack);
+          if (p.lyStack) document.documentElement.style.setProperty("--serif", p.lyStack);
+          if (p.theme)
+            document.documentElement.style.colorScheme = p.theme === "dark" ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

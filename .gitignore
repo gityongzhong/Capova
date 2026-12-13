@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src-tauri/target/
+tmp/
+.workbuddy/
+# Windows 保留设备名，git 无法索引的早期遗留文件
+nul.css
